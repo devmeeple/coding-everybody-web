@@ -3,6 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <title>나만의 도서관</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            border: 2px solid black;
+        }
+
+        th,
+        td {
+            padding: 5px;
+            border: 1px solid black;
+        }
+    </style>
 </head>
 <body>
     <h1>나만의 도서관</h1>
@@ -17,10 +29,83 @@
     <h2>현재 읽는 책</h2>
     <p>*읽기 시작한 책들을 표시한다.</p>
 
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>제목</th>
+                <th>저자</th>
+                <th>시작일</th>
+                <th>현재 페이지</th>
+                <th>전체 페이지</th>
+                <th>진행률</th>
+                <th>메모</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><strong>CODE</strong></td>
+                <td>찰스 펫졸드</td>
+                <td>2026-01-01</td>
+                <td>0</td>
+                <td>624쪽</td>
+                <td>0%</td>
+                <td>컴퓨터 과학 입문 추천서</td>
+            </tr>
+        </tbody>
+    </table>
+
     <h2>보유 도서 목록</h2>
     <p>* 상태: 기본 / 대출중 / 완독</p>
 
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>제목</th>
+            <th>저자</th>
+            <th>독서상태</th>
+            <th>대출상태</th>
+            <th>대출일</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>1</td>
+            <td><strong>오늘, 또 일을 미루고 말았다</strong></td>
+            <td>나카지마 사토시</td>
+            <td>?</td>
+            <td>?</td>
+            <td>2025-01-01</td>
+        </tr>
+        </tbody>
+    </table>
+
     <h2>희망 도서 목록</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>제목</th>
+            <th>저자</th>
+            <th>희망 이유</th>
+            <th>추천 사유</th>
+            <th>우선순위</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>1</td>
+            <td><strong>오늘, 또 일을 미루고 말았다</strong></td>
+            <td>나카지마 사토시</td>
+            <td>?</td>
+            <td>?</td>
+            <td>2025-01-01</td>
+        </tr>
+        </tbody>
+    </table>
 
     <h2>새로운 도서 추가</h2>
     <h3>1. 도서 유형 선택</h3>
