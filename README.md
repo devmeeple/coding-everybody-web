@@ -24,3 +24,17 @@
   - 호스팅: Netlify를 사용한다.
   - 웹 서버 직접 운용하기: 학습 자료에서 사용하는 [Web Server for Chrome](https://chromewebstore.google.com/detail/web-server-for-chrome/ofhbbkphhbklhfoeikjpcbhemlocgigb/related?hl=en)
     는 현재 지원하지 않는다. 따라서 JWebserver로 실습을 대체한다.
+
+## MVP 기획
+
+![Goodreads 참고](mvp-goodreads.png)
+
+- 책 등록
+  - 제목
+  - 저자
+  - 상태 (읽고 싶음 / 읽는 중 / 읽음)
+- 상태별 분리
+  - 전체
+  - 읽고 싶은 책
+  - 읽고 있는 책
+  - 읽은 책
