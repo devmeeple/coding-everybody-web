@@ -1,9 +1,9 @@
 # 생활코딩 WEB 스터디
 
 - 학습 자료
-  - [생활코딩 - WEB](https://opentutorials.org/course/3083)
-  - [『생활코딩! HTML+CSS+자바스크립트』](https://product.kyobobook.co.kr/detail/S000001766512)
-  - [『생활코딩! Node.js 노드제이에스 프로그래밍』](https://product.kyobobook.co.kr/detail/S000001766459)
+    - [생활코딩 - WEB](https://opentutorials.org/course/3083)
+    - [『생활코딩! HTML+CSS+자바스크립트』](https://product.kyobobook.co.kr/detail/S000001766512)
+    - [『생활코딩! Node.js 노드제이에스 프로그래밍』](https://product.kyobobook.co.kr/detail/S000001766459)
 - 참여자: @devmeeple 혼자
 
 스터디의 특징은 다음과 같다.
@@ -21,20 +21,21 @@
 - 1960년, 초기 인터넷은 군사 목적으로 개발되어 소리소문 없이 사용했다.
 - 1990년, 웹의 등장은 인터넷을 대중적으로 사용하는 시스템으로 변모하는 계기가 됐다.
 - 웹 서버
-  - 호스팅: Netlify를 사용한다.
-  - 웹 서버 직접 운용하기: 학습 자료에서 사용하는 [Web Server for Chrome](https://chromewebstore.google.com/detail/web-server-for-chrome/ofhbbkphhbklhfoeikjpcbhemlocgigb/related?hl=en)
-    는 현재 지원하지 않는다. 따라서 JWebserver로 실습을 대체한다.
+    - 호스팅: Netlify를 사용한다.
+    - 웹 서버 직접 운용하기: 학습 자료에서
+      사용하는 [Web Server for Chrome](https://chromewebstore.google.com/detail/web-server-for-chrome/ofhbbkphhbklhfoeikjpcbhemlocgigb/related?hl=en)
+      는 현재 지원하지 않는다. 따라서 JWebserver로 실습을 대체한다.
 
 ## MVP 기획
 
 ![Goodreads 참고](mvp-goodreads.png)
 
 - 책 등록
-  - 제목
-  - 저자
-  - 상태 (읽고 싶음 / 읽는 중 / 읽음)
+    - 제목
+    - 저자
+    - 상태 (읽고 싶음 / 읽는 중 / 읽음)
 - 상태별 분리
-  - 전체
-  - 읽고 싶은 책
-  - 읽고 있는 책
-  - 읽은 책
+    - 전체
+    - 읽고 싶은 책
+    - 읽고 있는 책
+    - 읽은 책
