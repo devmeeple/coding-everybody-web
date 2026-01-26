@@ -5,6 +5,7 @@
     - [『생활코딩! HTML+CSS+자바스크립트』](https://product.kyobobook.co.kr/detail/S000001766512)
     - [『생활코딩! Node.js 노드제이에스 프로그래밍』](https://product.kyobobook.co.kr/detail/S000001766459)
 - 참여자: @devmeeple 혼자
+- 배포: https://tubular-profiterole-fbf199.netlify.app/
 
 스터디의 특징은 다음과 같다.
 
