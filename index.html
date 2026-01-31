@@ -7,136 +7,156 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
 <body>
-    <header>
-        <h1>나만의 도서관</h1>
+<div class="container my-4">
+    <header class="pb-3 mb-4 border-bottom">
+        <h1 class="h3">나만의 도서관</h1>
     </header>
+    <main class="row">
+        <nav class="col-3">
+            <ul class="nav nav-pills flex-column gap-1">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#all">전체</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#want">읽고 싶은 책</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#reading">읽고 있는 책</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#read">읽은 책</a>
+                </li>
+            </ul>
+        </nav>
 
-    <nav>
-        <ul>
-            <li><a href="#all">전체</a></li>
-            <li><a href="#want">읽고 싶은 책</a></li>
-            <li><a href="#reading">읽고 있는 책</a></li>
-            <li><a href="#read">읽은 책</a></li>
-        </ul>
-    </nav>
+        <section class="col-9">
+            <div id="all" class="mb-5">
+                <h2 class="h5 mb-3">전체</h2>
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th scope="col">제목</th>
+                        <th scope="col">저자</th>
+                        <th scope="col">평점</th>
+                        <th scope="col">상태</th>
+                        <th scope="col">후기</th>
+                        <th scope="col">종료 날짜</th>
+                        <th scope="col">추가한 날짜</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>부트캠프 백엔드 개발자 편 with 스프링 부트</td>
+                        <td>김송아</td>
+                        <td>⭐⭐⭐⭐⭐</td>
+                        <td><span class="badge text-bg-success">읽음</span></td>
+                        <td>필독서</td>
+                        <td>2026-01-31</td>
+                        <td>2026-01-31</td>
+                    </tr>
+                    <tr>
+                        <td>리팩터링</td>
+                        <td>마틴 파울러</td>
+                        <td>-</td>
+                        <td><span class="badge text-bg-secondary">읽고 싶음</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>2026-01-15</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
 
-    <main>
-        <section id="all">
-            <h2>전체</h2>
-            <table>
-                <thead>
-                <tr>
-                    <th scope="col">제목</th>
-                    <th scope="col">저자</th>
-                    <th scope="col">평점</th>
-                    <th scope="col">상태</th>
-                    <th scope="col">후기</th>
-                    <th scope="col">종료 날짜</th>
-                    <th scope="col">추가한 날짜</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                </tbody>
-            </table>
-        </section>
+            <div id="want" class="mb-5">
+                <h2 class="h5 mb-3">읽고 싶은 책</h2>
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th scope="col">제목</th>
+                        <th scope="col">저자</th>
+                        <th scope="col">평점</th>
+                        <th scope="col">상태</th>
+                        <th scope="col">후기</th>
+                        <th scope="col">종료 날짜</th>
+                        <th scope="col">추가한 날짜</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>리팩터링</td>
+                        <td>마틴 파울러</td>
+                        <td>-</td>
+                        <td><span class="badge text-bg-secondary">읽고 싶음</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>2026-01-15</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
 
-        <section id="want">
-            <h2>읽고 싶은 책</h2>
-            <table>
-                <thead>
-                <tr>
-                    <th scope="col">제목</th>
-                    <th scope="col">저자</th>
-                    <th scope="col">평점</th>
-                    <th scope="col">상태</th>
-                    <th scope="col">후기</th>
-                    <th scope="col">종료 날짜</th>
-                    <th scope="col">추가한 날짜</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                </tbody>
-            </table>
-        </section>
+            <div id="reading" class="mb-5">
+                <h2 class="h5 mb-3">읽고 있는 책</h2>
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th scope="col">제목</th>
+                        <th scope="col">저자</th>
+                        <th scope="col">평점</th>
+                        <th scope="col">상태</th>
+                        <th scope="col">후기</th>
+                        <th scope="col">종료 날짜</th>
+                        <th scope="col">추가한 날짜</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td><span>-</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
 
-        <section id="reading">
-            <h2>읽고 있는 책</h2>
-            <table>
-                <thead>
-                <tr>
-                    <th scope="col">제목</th>
-                    <th scope="col">저자</th>
-                    <th scope="col">평점</th>
-                    <th scope="col">상태</th>
-                    <th scope="col">후기</th>
-                    <th scope="col">종료 날짜</th>
-                    <th scope="col">추가한 날짜</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section id="read">
-            <h2>읽은 책</h2>
-            <table>
-                <thead>
-                <tr>
-                    <th scope="col">제목</th>
-                    <th scope="col">저자</th>
-                    <th scope="col">평점</th>
-                    <th scope="col">상태</th>
-                    <th scope="col">후기</th>
-                    <th scope="col">종료 날짜</th>
-                    <th scope="col">추가한 날짜</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                </tbody>
-            </table>
+            <div id="read" class="mb-5">
+                <h2 class="h5 mb-3">읽은 책</h2>
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th scope="col">제목</th>
+                        <th scope="col">저자</th>
+                        <th scope="col">평점</th>
+                        <th scope="col">상태</th>
+                        <th scope="col">후기</th>
+                        <th scope="col">종료 날짜</th>
+                        <th scope="col">추가한 날짜</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>부트캠프 백엔드 개발자 편 with 스프링 부트</td>
+                        <td>김송아</td>
+                        <td>⭐⭐⭐⭐⭐</td>
+                        <td><span class="badge text-bg-success">읽음</span></td>
+                        <td>필독서</td>
+                        <td>2026-01-31</td>
+                        <td>2026-01-31</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <small>© 2026 나만의 도서관</small>
+    <footer class="pt-3 mt-4 border-top text-center">
+        <small class="text-muted">© 2026 나만의 도서관</small>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
 </html>
