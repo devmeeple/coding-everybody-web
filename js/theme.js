@@ -1,19 +1,25 @@
-document.addEventListener('DOMContentLoaded', (event) => {
-    const htmlElement = document.documentElement;
-    const switchElement = document.getElementById('darkModeSwitch');
+document.addEventListener('DOMContentLoaded', () => {
+    const html = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const icon = toggleBtn.querySelector('i');
 
-    // Set the default theme to dark if no setting is found in local storage
-    const currentTheme = localStorage.getItem('bsTheme') || 'dark';
-    htmlElement.setAttribute('data-bs-theme', currentTheme);
-    switchElement.checked = currentTheme === 'dark';
+    const setTheme = (theme) => {
+        html.setAttribute('data-bs-theme', theme);
+        localStorage.setItem('bsTheme', theme);
 
-    switchElement.addEventListener('change', function () {
-        if (this.checked) {
-            htmlElement.setAttribute('data-bs-theme', 'dark');
-            localStorage.setItem('bsTheme', 'dark');
+        if (theme === 'dark') {
+            icon.className = 'bi bi-moon-stars-fill';
         } else {
-            htmlElement.setAttribute('data-bs-theme', 'light');
-            localStorage.setItem('bsTheme', 'light');
+            icon.className = 'bi bi-sun-fill';
         }
+    };
+
+    // 초기 상태
+    const savedTheme = localStorage.getItem('bsTheme') || 'dark';
+    setTheme(savedTheme);
+
+    toggleBtn.addEventListener('click', () => {
+        const current = html.getAttribute('data-bs-theme');
+        setTheme(current === 'dark' ? 'light' : 'dark');
     });
 });
