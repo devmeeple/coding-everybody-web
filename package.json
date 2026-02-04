@@ -1,0 +1,24 @@
+{
+  "name": "coding-everybody-web",
+  "version": "0.0.1",
+  "description": "생활코딩 웹 애플리케이션 만들기",
+  "main": "main.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node main.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devmeeple/coding-everybody-web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/devmeeple/coding-everybody-web/issues"
+  },
+  "homepage": "https://github.com/devmeeple/coding-everybody-web#readme"
+}
