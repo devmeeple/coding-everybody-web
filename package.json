@@ -20,5 +20,8 @@
   "bugs": {
     "url": "https://github.com/devmeeple/coding-everybody-web/issues"
   },
-  "homepage": "https://github.com/devmeeple/coding-everybody-web#readme"
+  "homepage": "https://github.com/devmeeple/coding-everybody-web#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
 }
