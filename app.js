@@ -26,6 +26,12 @@ seedBooks();
 app.post('/books', (req, res) => {
     const { title, author } = req.body;
 
+    if (!title || !author) {
+        return res.status(StatusCodes.BAD_REQUEST).json({
+            message: 'title과 author는 필수입니다.'
+        });
+    }
+
     const newBook = {
         id: id++,
         title,
@@ -59,8 +65,13 @@ app.patch('/books/:id', (req, res) => {
     const bookId = parseInt(req.params.id, 10);
     const { title, author} = req.body;
 
-    const book = books.find(book => book.id === bookId);
+    if (title === undefined && author === undefined) {
+        return res.status(StatusCodes.BAD_REQUEST).json({
+            message: '수정할 필드(title 또는 author)가 필요합니다.'
+        });
+    }
 
+    const book = books.find(book => book.id === bookId);
     if (!book) {
         return res.status(StatusCodes.NOT_FOUND).json({
             message: '도서를 찾을 수 없습니다.'
