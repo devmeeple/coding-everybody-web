@@ -5,14 +5,6 @@ const { StatusCodes } = require('http-status-codes');
 const app = express();
 const port = 3000;
 
-const myLogger = (req, res, next) => {
-    console.log('[LOGGED]', req.method, req.url);
-    next();
-};
-
-// 미들웨어 만들기
-app.use(myLogger);
-
 // 미들웨어를 사용하여 index.html 파일을 오픈
 // template engine을 적용하면 app.get으로 변경
 app.use(express.static(path.join(__dirname, 'public')));
