@@ -55,6 +55,28 @@ app.get('/books/:id', (req, res) => {
     res.json(book);
 });
 
+app.patch('/books/:id', (req, res) => {
+    const bookId = parseInt(req.params.id, 10);
+    const { title, author} = req.body;
+
+    const book = books.find(book => book.id === bookId);
+
+    if (!book) {
+        return res.status(StatusCodes.NOT_FOUND).json({
+            message: '도서를 찾을 수 없습니다.'
+        });
+    }
+
+    if (title !== undefined) {
+        book.title = title;
+    }
+    if (author !== undefined) {
+        book.author = author;
+    }
+
+    return res.status(StatusCodes.OK).json(book);
+});
+
 app.delete('/books/:id', (req, res) => {
     const bookId = parseInt(req.params.id);
 
