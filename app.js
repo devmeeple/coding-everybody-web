@@ -32,6 +32,21 @@ app.get('/books', (req, res) => {
     res.json(books);
 });
 
+app.get('/books/:id', (req, res) => {
+    const bookId = parseInt(req.params.id);
+    console.log(bookId);
+
+    const book = books.find(book => book.id === bookId);
+
+    if (!book) {
+        return res.status(404).json({
+            message: '도서를 찾을 수 없습니다.'
+        });
+    }
+
+    res.json(book);
+});
+
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`);
 });
