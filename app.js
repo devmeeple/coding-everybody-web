@@ -11,6 +11,23 @@ app.use(express.static(path.join(__dirname, 'public')));
 // JSON 형식의 요청 본문을 파싱하기 위해 사용
 app.use(express.json());
 
+const books = [];
+let id = 1;
+
+app.post('/books', (req, res) => {
+    const { title, author } = req.body;
+
+    const newBook = {
+        id: id++,
+        title,
+        author
+    };
+
+    books.push(newBook);
+    
+    res.status(201).json(newBook);
+});
+
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`);
 });
