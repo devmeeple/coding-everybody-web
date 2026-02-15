@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const { StatusCodes } = require('http-status-codes');
 
 const app = express();
 const port = 3000;
@@ -25,7 +26,7 @@ app.post('/books', (req, res) => {
 
     books.push(newBook);
     
-    res.status(201).json(newBook);
+    res.status(StatusCodes.CREATED).json(newBook);
 });
 
 app.get('/books', (req, res) => {
@@ -34,12 +35,11 @@ app.get('/books', (req, res) => {
 
 app.get('/books/:id', (req, res) => {
     const bookId = parseInt(req.params.id);
-    console.log(bookId);
 
     const book = books.find(book => book.id === bookId);
 
     if (!book) {
-        return res.status(404).json({
+        return res.status(StatusCodes.NOT_FOUND).json({
             message: '도서를 찾을 수 없습니다.'
         });
     }
