@@ -28,6 +28,10 @@ app.post('/books', (req, res) => {
     res.status(201).json(newBook);
 });
 
+app.get('/books', (req, res) => {
+    res.json(books);
+});
+
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`);
 });
