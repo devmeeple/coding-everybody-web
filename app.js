@@ -55,6 +55,21 @@ app.get('/books/:id', (req, res) => {
     res.json(book);
 });
 
+app.delete('/books/:id', (req, res) => {
+    const bookId = parseInt(req.params.id);
+
+    const index = books.findIndex(book => book.id === bookId);
+
+    if (index === -1) {
+        return res.status(StatusCodes.NOT_FOUND).json({
+            message: '도서를 찾을 수 없습니다.'
+        });
+    }
+
+    books.splice(index, 1);
+    return res.status(StatusCodes.NO_CONTENT).send();
+});
+
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`);
 });
