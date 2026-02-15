@@ -15,6 +15,14 @@ app.use(express.json());
 const books = [];
 let id = 1;
 
+const seedBooks = () => {
+    books.push(
+        { id: id++, title: "Clean Code", author: "Robert C. Martin" },
+        { id: id++, title: "Refactoring", author: "Martin Fowler" },
+    );
+};
+seedBooks();
+
 app.post('/books', (req, res) => {
     const { title, author } = req.body;
 
