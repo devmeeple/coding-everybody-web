@@ -1,18 +1,8 @@
 const express = require('express');
 const { StatusCodes } = require('http-status-codes');
+const database = require('../db');
 
 const router = express.Router();
-
-let id = 1;
-const books = [];
-
-const seedBooks = () => {
-    books.push(
-        { id: id++, title: "Clean Code", author: "Robert C. Martin" },
-        { id: id++, title: "Refactoring", author: "Martin Fowler" }
-    );
-};
-seedBooks();
 
 router.post('/', (req, res) => {
     const { title, author } = req.body;
@@ -23,18 +13,29 @@ router.post('/', (req, res) => {
         });
     }
 
-    const newBook = { id: id++, title, author };
-    books.push(newBook);
+    const insert = database.prepare(`
+        INSERT INTO books (title, author)
+        VALUES (?, ?)
+    `);
+
+    const result = insert.run(title, author);
+
+    const newBook = database.prepare(`
+        SELECT * FROM books WHERE id = ?
+    `).get(result.lastInsertRowid);
+
     return res.status(StatusCodes.CREATED).json(newBook);
 });
 
 router.get('/', (req, res) => {
+    const books = database.prepare(`SELECT * FROM books`).all();
     return res.json(books);
 });
 
 router.get('/:id', (req, res) => {
-    const bookId = parseInt(req.params.id, 10);
-    const book = books.find(b => b.id === bookId);
+    const book = database.prepare(`
+        SELECT * FROM books WHERE id = ?
+    `).get(req.params.id);
 
     if (!book) {
         return res.status(StatusCodes.NOT_FOUND).json({
@@ -46,40 +47,46 @@ router.get('/:id', (req, res) => {
 });
 
 router.patch('/:id', (req, res) => {
-    const bookId = parseInt(req.params.id, 10);
     const { title, author } = req.body;
 
-    if (title === undefined && author === undefined) {
-        return res.status(StatusCodes.BAD_REQUEST).json({
-            message: '수정할 필드(title 또는 author)가 필요합니다.'
-        });
-    }
+    const book = database.prepare(`
+       SELECT * FROM books WHERE id = ? 
+    `).get(req.params.id);
 
-    const book = books.find(b => b.id === bookId);
     if (!book) {
         return res.status(StatusCodes.NOT_FOUND).json({
             message: '도서를 찾을 수 없습니다.'
         });
     }
 
-    if (title !== undefined) book.title = title;
-    if (author !== undefined) book.author = author;
+    const updatedTitle = title ?? book.title;
+    const updatedAuthor = author ?? book.author;
 
-    return res.status(StatusCodes.OK).json(book);
+    database.prepare(`
+        UPDATE books
+        SET title = ?, author = ?
+        WHERE id = ?
+    `).run(updatedTitle, updatedAuthor, req.params.id);
+
+    const updatedBook = database.prepare(`
+        SELECT * FROM books WHERE id = ?
+    `).get(req.params.id);
+
+    return res.status(StatusCodes.OK).json(updatedBook);
 });
 
 router.delete('/:id', (req, res) => {
-    const bookId = parseInt(req.params.id, 10);
-    const index = books.findIndex(b => b.id === bookId);
+    const result = database.prepare(`
+        DELETE FROM books WHERE id = ?
+    `).run(req.params.id);
 
-    if (index === -1) {
+    if (result.changes === 0) {
         return res.status(StatusCodes.NOT_FOUND).json({
             message: '도서를 찾을 수 없습니다.'
         });
     }
 
-    books.splice(index, 1);
-    return res.status(StatusCodes.NO_CONTENT).send();
+    return res.sendStatus(StatusCodes.NO_CONTENT);
 });
 
 module.exports = router;
